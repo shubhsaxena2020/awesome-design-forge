@@ -61,7 +61,7 @@ describe("req 7 — true per-spec component synthesis across the full corpus", (
       );
       fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html><head></head><body><div id="root"></div><script type="module" src="/src.tsx"></script></body></html>`);
       fs.writeFileSync(path.join(dir, "vite.config.ts"), `import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nimport tailwind from "@tailwindcss/vite";\nexport default defineConfig({ plugins: [react(), tailwind()], build: { outDir: "dist" } });\n`);
-      execFileSync(path.join(ROOT, "node_modules", ".bin", "vite"), ["build"], { cwd: dir, encoding: "utf8", stdio: "pipe" });
+      execFileSync(process.execPath, [path.join(ROOT, "node_modules", "vite", "bin", "vite.js"), "build"], { cwd: dir, encoding: "utf8", stdio: "pipe" });
       const assetsDir = path.join(dir, "dist", "assets");
       const jsFile = fs.readdirSync(assetsDir).find((f) => f.endsWith(".js"));
       expect(jsFile, "vite produced a js asset").toBeTruthy();
