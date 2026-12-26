@@ -55,7 +55,7 @@ describe("req B.5/B.6 — Phase A DesignSpec -> Tailwind v4 theme + shadcn css v
     const tmp = path.join(ROOT, `df-cfg-${Date.now()}.ts`);
     fs.writeFileSync(tmp, cfg);
     try {
-      execFileSync(path.join(ROOT, "node_modules", ".bin", "tsx"), [tmp], {
+      execFileSync(process.execPath, [path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs"), tmp], {
         cwd: ROOT,
         encoding: "utf8",
         stdio: "pipe",
@@ -98,7 +98,7 @@ describe("req B.5/B.6 — Phase A DesignSpec -> Tailwind v4 theme + shadcn css v
       `import { defineConfig } from "vite";\nimport tailwind from "@tailwindcss/vite";\nexport default defineConfig({ plugins: [tailwind()], build: { outDir: "dist" } });\n`,
     );
     try {
-      execFileSync(path.join(ROOT, "node_modules", ".bin", "vite"), ["build"], {
+      execFileSync(process.execPath, [path.join(ROOT, "node_modules", "vite", "bin", "vite.js"), "build"], {
         cwd: dir,
         encoding: "utf8",
         stdio: "pipe",

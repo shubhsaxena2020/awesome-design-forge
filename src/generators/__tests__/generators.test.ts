@@ -183,7 +183,8 @@ describe("req 13 — CLI ingest guards a missing directory", () => {
     let code = 0;
     let out = "";
     try {
-      out = execFileSync("npx", ["tsx", cli, "ingest", "/path/does/not/exist"], {
+      const tsx = path.resolve(__dirname, "../../../node_modules/tsx/dist/cli.mjs");
+      out = execFileSync(process.execPath, [tsx, cli, "ingest", "/path/does/not/exist"], {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
       });

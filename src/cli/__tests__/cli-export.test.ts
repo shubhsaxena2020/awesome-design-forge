@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 const CLI = path.join(ROOT, "src", "cli", "index.ts");
-const TSX = path.join(ROOT, "node_modules", ".bin", "tsx");
+const TSX = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
 
 const SHADCN_VARS = [
   "--background", "--foreground", "--card", "--card-foreground", "--popover",
@@ -21,7 +21,7 @@ describe("req 10 — design-forge CLI ingests a DESIGN.md spec and exports a wor
 
   beforeAll(() => {
     target = fs.mkdtempSync(path.join(ROOT, ".df-export-"));
-    execFileSync(TSX, [CLI, "export", SPEC, "--target", target, "--framework", "vite"], {
+    execFileSync(process.execPath, [TSX, CLI, "export", SPEC, "--target", target, "--framework", "vite"], {
       cwd: ROOT,
       encoding: "utf8",
       stdio: "pipe",
@@ -76,7 +76,7 @@ describe("req 10 — design-forge CLI ingests a DESIGN.md spec and exports a wor
         path.join(dir, "vite.config.ts"),
         `import { defineConfig } from "vite";\nimport tailwind from "@tailwindcss/vite";\nexport default defineConfig({ plugins: [tailwind()], build: { outDir: "dist" } });\n`,
       );
-      execFileSync(path.join(ROOT, "node_modules", ".bin", "vite"), ["build"], {
+      execFileSync(process.execPath, [path.join(ROOT, "node_modules", "vite", "bin", "vite.js"), "build"], {
         cwd: dir,
         encoding: "utf8",
         stdio: "pipe",
@@ -99,8 +99,8 @@ describe("req 10 — design-forge CLI ingests a DESIGN.md spec and exports a wor
     let threw = false;
     try {
       execFileSync(
-        TSX,
-        [CLI, "export", SPEC, "--target", occupied, "--framework", "vite"],
+        process.execPath,
+        [TSX, CLI, "export", SPEC, "--target", occupied, "--framework", "vite"],
         { cwd: ROOT, encoding: "utf8", stdio: "pipe" },
       );
     } catch (e) {

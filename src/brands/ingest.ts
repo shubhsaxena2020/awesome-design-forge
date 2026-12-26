@@ -211,7 +211,7 @@ function mapOne(spec: DesignMd, rawColors: Record<string, string>, warnings: str
 
 /** Parse a single DESIGN.md file (front matter only; prose is ignored). */
 export function parseDesignMd(content: string, warnings: string[]): BrandTokens | null {
-  const m = content.match(/^---\n([\s\S]*?)\n---/);
+  const m = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) {
     warnings.push("file has no YAML front matter; skipped");
     return null;
