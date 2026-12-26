@@ -1,6 +1,6 @@
 import * as React from "react";
 import { getBrand, loadAllBrands, loadAllSpecs } from "../../../src/brands/tokens.ts";
-import { emitThemeCss } from "../../../src/generators/css-variables.ts";
+import { emitLightVars, emitThemeCss } from "../../../src/generators/css-variables.ts";
 import { diffTokens, summarizeDiff } from "../../../src/transformers/token-diff.ts";
 import { Button, Card, Input, Navbar, NavLink } from "./ui.tsx";
 
@@ -39,7 +39,12 @@ function BrandView({ brandId }: { brandId: string }) {
       el.id = id;
       document.head.appendChild(el);
     }
-    el.textContent = emitThemeCss(brand);
+    // Tailwind utilities read --color-*; point them at this brand's channel vars.
+    const colors = [...emitLightVars(brand).matchAll(/--([\w-]+):/g)]
+      .map((m) => m[1])
+      .filter((n) => n !== "radius")
+      .map((n) => `--color-${n}: oklch(var(--${n}));`);
+    el.textContent = `${emitThemeCss(brand)}:root {\n  ${colors.join("\n  ")}\n}\n`;
   }, [brand]);
 
   React.useEffect(() => {
